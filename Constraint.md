@@ -38,10 +38,80 @@ _The drawback of random functions is , it cannot change the value throughout the
 
 
  To use, random variables, class variables need to be declared using the rand and randc type-modifier keywords.  
-There is a slight difference between rand and randc is randc is cyclic in nature , it means it will gives the same value after completing the cycle but rand is non cyclic in nature . 
+
+### rand 
+rand is non cyclic in nature . It will give randomly any value and can be repeat the value before completing the cycle .  
+
+Below example is of rand variable .
+**picture of output** -
+
+**lab link**
+**Output log file link**
+
+### randc  
+randc is cyclic in nature . It wil give random value and repeat the value after completing the cycle.   
+
+Below example is for randc variable .  
+  
+**Picture of output** -
+
+**lab file link**
+**Output file link**
+
+
+
+***
+## Constraint Block 
+Constraint blocks are the class methods just like function and task. Constraints have unique name in the class.  
+**Syntax** -constraint [const_name] {expression 1; expression 2; ... expression N}  
+Instead of begin end block , constraint blocks are enclosed with curly braces .  
+**Conflict in constraint**   
+Conflict in constraint blocks are arise when -  
+1. We declare more than one constraint with same name .
+2. If there is non matching in the given ranges of constraint .  
+
+We can declare constraints inside and outside of the class . For declaring the constraint outside the class , use "extern" keyword.  
+   
+**Declare the constraint outside the class block**  
+
+![Untitled Diagram drawio (20)](https://user-images.githubusercontent.com/110443268/187884562-6e352c45-615b-4932-93d1-46d00eec0285.png)
+
+If we declare constraint without using the extern keyword ,then it will display a warning while compiling.  
+
+Below example will show the constraint declaration with the use of extern keyword.
+**Output snap**
+
+**Lab link** 
+**Output lab file link**-
+
+
+***
+## Array Randomization  
+Randomization can also done in array data types like static array , dynamic array and queues. The variables have to be declare with the type rand or randc  to enable the randomization of the variable.  
+
+
+### Static array randomization 
+  
+In a static  array, randomization is possible only for the array elements. As the size is fixed, it is not possible to change.  
+Declare array as the keyword rand or randc  and on randomization , the elements of the array will get random values .
+
+Below example show the randomization of static array.
+
+**Snap of output**  
+
+**lab link**  
+**log file link**  
+
+
+### Dynamic Array  
+Dynamic array has not predefined size during array declaration .Generally, the array_name.new() keyword is use to assign the size of the dynamic array. 
+   
+
+
 
 
 
  
 
 
+## 
