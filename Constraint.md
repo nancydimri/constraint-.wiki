@@ -15,7 +15,7 @@ constraint  constraint_name{random_variable[range];}
 ***
  
 
-## 1.Random Function system**   
+## 1.Random Function system  
 This system function is use to give the pseudorandom numbers .  These functions are used inside the "initial begin" block .There are generally two system functions used and these are -
 |$urandom()|$random()|$urandom_range()|
 |:---------|:---------|:---------------|
@@ -63,7 +63,10 @@ Below example is for randc variable .
 ***
 ## Constraint Block 
 Constraint blocks are the class methods just like function and task. Constraints have unique name in the class.  
-**Syntax** -constraint [const_name] {expression 1; expression 2; ... expression N}  
+
+**Syntax**  
+constraint [const_name] {expression 1; expression 2; ... expression N}  
+  
 Instead of begin end block , constraint blocks are enclosed with curly braces .  
 **Conflict in constraint**   
 Conflict in constraint blocks are arise when -  
@@ -104,7 +107,26 @@ Below example show the randomization of static array.
 
 
 ### Dynamic Array  
-Dynamic array has not predefined size during array declaration .Generally, the array_name.new() keyword is use to assign the size of the dynamic array. 
+Dynamic array has not predefined size during array declaration .Generally, the array_name.new() keyword is use to assign the size of the dynamic array.  Constraints are use to limit the size of the dynamic array by using the keyword size in the constraint block .  
+Below example will show how to randomize the dynamic array.
+
+The output of after randomization is empty array if the size is not constrained .  
+
+**output snap** 
+**Lab link**
+
+**log file link**  
+
+### Queue  
+Queue size will get randomized based on size constraint, and queue elements will get random values.  
+Below example will show , how to randomize the elements of the queue.  
+**Output snap**  
+**lab link**  
+**output log file link**  
+
+
+
+
    
 
 
