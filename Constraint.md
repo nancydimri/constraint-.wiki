@@ -1,7 +1,10 @@
 # Constraint  
 Constraint is the way to assign legal value to the random variables. Constraints help us to limit the randomness of the variable by specifying the range . The way to create valid test configurations is by the use of constraints .  
+ 
 To enable the randomization we use rand() and randc() function. 
-For using the constraint , first we need to assign the random variables by using the keyword rand or randc . After that declare the constraint statement.  
+For using the constraint, first we need to assign the random variables by using the keyword rand or randc . After that declare the constraint statement.  
+
+All the constraint blocks active at the same time.   
 **Syntax**  
 constraint  constraint_name{random_variable[range];}  
 
