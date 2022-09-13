@@ -74,8 +74,8 @@ constraint [const_name] {expression 1; expression 2; ... expression N}
 Instead of begin end block , constraint blocks are enclosed with curly braces .  
 **Conflict in constraint**   
 Conflict in constraint blocks are arise when -  
-1. We declare more than one constraint with same name .
-2. If there is non matching in the given ranges of constraint .  
+1. We declare more than one constraint with the same name.
+2. If there is non-matching in the given ranges of constraint.  
 
 We can declare constraints inside and outside of the class . For declaring the constraint outside the class , use "extern" keyword.  
    
@@ -116,7 +116,7 @@ Below example show the randomization of the static array.
 A dynamic array has no predefined size during array declaration. Generally, the array_name.new() keyword is used to assign the size of the dynamic array.  
 Constraints are used in two ways -    
 1. To limit the size of the dynamic array by using the keyword size in the constraint block.  
-2. To give the range for the elements of the dynamic array using "foreach" conditional statement in the constraint block.     
+2. To give the value using operators for the elements of the dynamic array using "foreach" conditional statement in the constraint block.     
 The below example will show how to randomize the dynamic array.
 
 The output after randomization is an empty array if the size is not constrained.  
