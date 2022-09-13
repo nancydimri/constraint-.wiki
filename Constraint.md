@@ -1,13 +1,13 @@
 # Constraint  
-Constraint is the way to assign legal value to the random variables. Constraints help us to limit the randomness of the variable by specifying the range . The way to create valid test configuration is by the use of constraints .  
+Constraint is the way to assign legal value to the random variables. Constraints help us to limit the randomness of the variable by specifying the range . The way to create valid test configurations is by the use of constraints .  
 To enable the randomization we use rand() and randc() function. 
 For using the constraint , first we need to assign the random variables by using the keyword rand or randc . After that declare the constraint statement.  
 **Syntax**  
 constraint  constraint_name{random_variable[range];}  
 
-
+**Note**-  If the variable is randomised without any constraints, then any value in the range will be assigned to the variable with equal probability. 
 ***
-  The randomization is done in two ways .  
+  Randomization is done in two ways.  
 1. Random function system
 2. Random Variables 
 
@@ -32,31 +32,35 @@ Generally, a random variable is a variable whose value is unknown or a function 
 The class variables which get random values on randomization are called random variables. The value of the random variable is uniformly distributed for the range. 
  
 **Purpose of random variables** 
-When we do direct tests , we need some time to think about the possible conditions or scenarios for the test and there is a possibility that we missed some test cases. To solve this random variable concept is introduced.  
-In a random variable, random values will generate which come in that particular assigned range.  
+When we do direct tests, we need some time to think about the possible conditions or scenarios for the test and there is a possibility that we missed some test cases. To solve this random variable concept is introduced.  
+In a random variable, random values that come in that particular assigned range will generate.  
 _The drawback of random functions is, it cannot change the value throughout the simulation times ._ 
 
 
  To use, random variables, class variables need to be declared using the rand and randc type-modifier keywords.  
 
 ### rand 
-rand is non cyclic in nature . It will give randomly any value and can be repeat the value before completing the cycle .  
+rand is non cyclic in nature . It will randomly give any value and can repeat the value before completing the cycle .  
 
-Below example is of rand variable .
-**picture of output** -
+The below example is of rand variable.
+**Code Snippet**   
+
+**Output Snap**  
 
 **lab link**
 **Output log file link**
 
 ### randc  
-randc is cyclic in nature . It wil give random value and repeat the value after completing the cycle.   
+randc is random cyclic and hence cycles through all the values within their range before repeating any particular value.
+randc is cyclic in nature. It will give a random value and repeat the value after completing the cycle.   
 
-Below example is for randc variable .  
+The below example is for randc variable.  
   
-**Picture of output** -
+**Code Snippet**   
+**Output Snap**  
 
-**lab file link**
-**Output file link**
+**GitHub lab code link**  
+**GitHub log output link**
 
 
 
@@ -90,27 +94,29 @@ Below example will show the constraint declaration with the use of extern keywor
 
 ***
 ## Array Randomization  
-Randomization can also done in array data types like static array , dynamic array and queues. The variables have to be declare with the type rand or randc  to enable the randomization of the variable.  
+Randomization can also be done in array data types like static array, dynamic array and queues. The variables have to be declared with the type rand or randc to enable the randomization of the variable.  
 
 
 ### Static array randomization 
   
-In a static  array, randomization is possible only for the array elements. As the size is fixed, it is not possible to change.  
-Declare array as the keyword rand or randc  and on randomization , the elements of the array will get random values .
+In a static  array, randomization is possible only for the array elements. As the size is fixed, it is not possible to change it.  
+Declare array as the keyword rand or randc and on randomization, the elements of the array will get random values.
 
-Below example show the randomization of static array.
+Below example show the randomization of the static array.
 
-**Snap of output**  
+**Code Snippet**  
 
-**lab link**  
-**log file link**  
+**Output Snap**  
+
+**GitHub lab code link**  
+**GitHub lab output link**  
 
 
 ### Dynamic Array  
-Dynamic array has not predefined size during array declaration .Generally, the array_name.new() keyword is use to assign the size of the dynamic array.  Constraints are use to limit the size of the dynamic array by using the keyword size in the constraint block .  
-Below example will show how to randomize the dynamic array.
+A dynamic array has no predefined size during array declaration. Generally, the array_name.new() keyword is used to assign the size of the dynamic array.  Constraints are used to limit the size of the dynamic array by using the keyword size in the constraint block.  
+The below example will show how to randomize the dynamic array.
 
-The output of after randomization is empty array if the size is not constrained .  
+The output after randomization is an empty array if the size is not constrained.  
 
 **output snap** 
 **Lab link**
