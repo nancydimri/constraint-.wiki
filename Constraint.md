@@ -16,10 +16,10 @@ constraint  constraint_name{random_variable[range];}
  
 
 ## 1.Random Function system  
-This system function is use to give the pseudorandom numbers .  These functions are used inside the "initial begin" block .There are generally two system functions used and these are -
+This system function is use to give the pseudorandom numbers .  These functions are used inside the "initial begin" block . There are generally two system functions used and these are -
 |$urandom()|$random()|$urandom_range()|
 |:---------|:---------|:---------------|
-|Return 32 bit unsigned random number but the number remains same throughout the simulation unless we change the seed number . For the particular seed number again the random number is fixed and not change throughout the simulation .  | Returns 32 bit signed random number and same as $urandom() not change the value throughout the simulation unless the seed number changed  .| Returns the unsigned value for the given specified range and not change value throughout the simulation time .  Syntax - $random(max,min);|
+|Return 32 bit unsigned random number but the number remains same throughout the simulation unless we change the seed number. For the particular seed number again the random number is fixed and not change throughout the simulation.  | Returns 32-bit signed random number and same as $urandom() not change the value throughout the simulation unless the seed number changed  .| Returns the unsigned value for the given specified range and not change value throughout the simulation time .  Syntax - $random(max,min);|
 
  
 Example -
@@ -28,13 +28,13 @@ Example -
 ***
 
 ## 2.Random Variables 
-Generally, random variable is a variable whose value is unknown or a function that assigns values to each of an experiment's outcomes. 
-The class variables which get random values on randomization are called random variables. 
+Generally, a random variable is a variable whose value is unknown or a function that assigns values to each of an experiment's outcomes. 
+The class variables which get random values on randomization are called random variables. The value of the random variable is uniformly distributed for the range. 
  
 **Purpose of random variables** 
-When we do direct tests , we need some time to think about the possible conditions or scenarios for the test and there are possibility that we missed some test cases . To solve this random variable concept is introduced .  
-In random variable , random values will generate which comes in that particular assigned range .  
-_The drawback of random functions is , it cannot change the value throughout the simulation times ._ 
+When we do direct tests , we need some time to think about the possible conditions or scenarios for the test and there is a possibility that we missed some test cases. To solve this random variable concept is introduced.  
+In a random variable, random values will generate which come in that particular assigned range.  
+_The drawback of random functions is, it cannot change the value throughout the simulation times ._ 
 
 
  To use, random variables, class variables need to be declared using the rand and randc type-modifier keywords.  
