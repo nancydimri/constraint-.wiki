@@ -40,15 +40,15 @@ _The drawback of random functions is, it cannot change the value throughout the 
  To use, random variables, class variables need to be declared using the rand and randc type-modifier keywords.  
 
 ### rand 
-rand is non cyclic in nature . It will randomly give any value and can repeat the value before completing the cycle .  
+rand is non-cyclic in nature. It will randomly give any value and can repeat the value before completing the cycle .  
 
 The below example is of rand variable.
 **Code Snippet**   
 
 **Output Snap**  
 
-**lab link**
-**Output log file link**
+** GitHub lab code link**
+**GitHub lab output link**
 
 ### randc  
 randc is random cyclic and hence cycles through all the values within their range before repeating any particular value.
@@ -113,7 +113,10 @@ Below example show the randomization of the static array.
 
 
 ### Dynamic Array  
-A dynamic array has no predefined size during array declaration. Generally, the array_name.new() keyword is used to assign the size of the dynamic array.  Constraints are used to limit the size of the dynamic array by using the keyword size in the constraint block.  
+A dynamic array has no predefined size during array declaration. Generally, the array_name.new() keyword is used to assign the size of the dynamic array.  
+Constraints are used in two ways -    
+1. To limit the size of the dynamic array by using the keyword size in the constraint block.  
+2. To give the range for the elements of the dynamic array using "foreach" conditional statement in the constraint block.     
 The below example will show how to randomize the dynamic array.
 
 The output after randomization is an empty array if the size is not constrained.  
