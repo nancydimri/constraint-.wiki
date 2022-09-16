@@ -125,12 +125,36 @@ The below example is for randc variable.
   
 **Code Snippet**  
 
+     class pack;  
+       randc bit [2:0]a;  
+     endclass  
+     module randc_var;  
+
+     pack pk=new();  
+      initial begin  
+
+
+       $display (" randc - It  is cyclic in nature . It will repeat ");  
+
+       $display ("         it's value after completing one cycle .");  
+
+
+      for (int i =0; i<=12;i++)begin  
+      void'(pk.randomize ());  
+       $display("Iteration =  %0d    Random Value =  %0d ", i ,pk.a);  
+     end  
+     $display ("---------------------------------------------------");  
+     end  
+
    
 **Output Snap**   
 
  
+<img width="569" alt="cons_3" src="https://user-images.githubusercontent.com/110443268/190633546-3f5186af-d62a-4ab5-9e17-4ec6376bedc3.png">
 
-**GitHub lab code link**  
+
+**GitHub lab code link**   
+ 
 **GitHub log output link**
 
 
@@ -142,7 +166,7 @@ Constraint blocks are the class methods just like function and task. Constraints
 **Syntax**  
 constraint [const_name] {expression 1; expression 2; ... expression N}  
   
-Instead of begin end block , constraint blocks are enclosed with curly braces .  
+Instead of begin end block, constraint blocks are enclosed with curly braces.  
 **Conflict in constraint**   
 Conflict in constraint blocks are arise when -  
 1. We declare more than one constraint with the same name.
@@ -175,7 +199,9 @@ Declare array as the keyword rand or randc and on randomization, the elements of
 
 Below example show the randomization of the static array.
 
-**Code Snippet**  
+**Code Snippet**   
+
+  
 
 **Output Snap**  
 
