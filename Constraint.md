@@ -84,12 +84,37 @@ _The drawback of random functions is, it cannot change the value throughout the 
 ### rand 
 rand is non-cyclic in nature. It will randomly give any value and can repeat the value before completing the cycle .  
 
-The below example is of rand variable.
-**Code Snippet**   
+The below example is of rand variable.  
+
+**Code Snippet**  
+
+     class rand_function;  
+       rand logic [2:0] a ; // byte is 2 state signed data type  
+    endclass  
+    rand_function raf;  
+      module rand_var;  
+      initial begin  
+      //  rand_function ra_f;  
+      raf = new();  
+
+     $display ("rand - Randomizing the value of the variable in non-cycling form  ");  
+     for (int i =0;i <= 10;i++)begin  
+     void'(raf.randomize ());  
+      $display("Iteration = %0d Random value of a = %0d",i, raf.a);  
+     end  
+
+     $display ("-----------------------------------------------------------------");  
+    end  
+   
 
 **Output Snap**  
 
-** GitHub lab code link**
+<img width="632" alt="cons_2" src="https://user-images.githubusercontent.com/110443268/190632351-751fcc5f-d868-4806-b9dc-0640bdde233e.png">
+
+
+
+**GitHub lab code link**  
+
 **GitHub lab output link**
 
 ### randc  
@@ -98,8 +123,12 @@ randc is cyclic in nature. It will give a random value and repeat the value afte
 
 The below example is for randc variable.  
   
-**Code Snippet**   
-**Output Snap**  
+**Code Snippet**  
+
+   
+**Output Snap**   
+
+ 
 
 **GitHub lab code link**  
 **GitHub log output link**
