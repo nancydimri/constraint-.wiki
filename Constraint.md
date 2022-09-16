@@ -194,12 +194,36 @@ Randomization can also be done in array data types like static array, dynamic ar
 
 ### Static array randomization 
   
-In a static  array, randomization is possible only for the array elements. As the size is fixed, it is not possible to change it.  
+In a static array, randomization is possible only for the array elements. As the size is fixed, it is not possible to change it.  
 Declare array as the keyword rand or randc and on randomization, the elements of the array will get random values.
 
-Below example show the randomization of the static array.
+The below example show the randomization of the static array.
 
 **Code Snippet**   
+
+     class static_array;  
+      randc byte  a[5];  
+     endclass  
+     module stat_array;  
+     static_array stat_arr;  
+     initial begin  
+     stat_arr = new();  
+     $display ("Static array - Size is already declared. So, we can only randomize ");  
+
+     $display ("               the elements of it . ");  
+     $display ("-------------------------------------------------------------------");  
+     $display ("rand byte a[5];  // Data type is byte");  
+     $display ("-------------------------------------------------------------------");  
+     $display ("Before randomize the elements of array 'a'");  
+     $display ("Assign by the default value of array data type.");  
+     $display (" %0p", stat_arr.a);  
+     void '(stat_arr.randomize ());  
+     $display ("------------------------------------------------------------------");  
+     $display ("After randomize the elements of array 'a'");  
+     $display ("Output =  %0p ",stat_arr.a);  
+     $display ("-------------------------------------------------------------------");  
+     end  
+     endmodule  
 
   
 
