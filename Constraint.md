@@ -265,16 +265,16 @@ The below example shows the randomization of a two-dimensional static array.
     initial begin  
      pack = new;  
     $display ("The value elements of array before randomization = %0p",pack.a);  
-    void'(pack.randomize());  
+     for (int i =0;i<=5;i++)begin  
+     void'(pack.randomize());  
     $display ("The value of elements of array after randomization = %0p",pack.a);  
-    end  
-    endmodule  
-
+    end
+    end   
 
 
 **Output Snap**  
 
-<img width="659" alt="cons_6" src="https://user-images.githubusercontent.com/110443268/190844344-add4fb69-b0b4-407a-86aa-ad921937fce8.png">
+<img width="872" alt="cons_8" src="https://user-images.githubusercontent.com/110443268/190866664-ad77e697-fed4-476d-b0e8-033171262c8c.png">
 
 
 **GitHub Lab File Link**  
