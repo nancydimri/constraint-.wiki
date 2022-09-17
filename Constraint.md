@@ -1,10 +1,10 @@
 # Constraint  
-Constraint is the way to assign legal value to the random variables. Constraints help us to limit the randomness of the variable by specifying the range . The way to create valid test configurations is by the use of constraints .  
+The constraint is the way to assign legal value to the random variables. Constraints help us to limit the randomness of the variable by specifying the range. The way to create valid test configurations is by the use of constraints.  
  
 To enable the randomization we use rand() and randc() function. 
-For using the constraint, first we need to assign the random variables by using the keyword rand or randc . After that declare the constraint statement.  
+For using the constraint first, we need to assign the random variables by using the keyword rand or randc. After that declare the constraint statement.  
 
-All the constraint blocks active at the same time.   
+All the constraint blocks are active at the same time.   
 **Syntax**  
 constraint  constraint_name{random_variable[range];}  
 
@@ -19,7 +19,7 @@ constraint  constraint_name{random_variable[range];}
  
 
 ## 1.Random Function system  
-This system function is used to give the pseudorandom numbers.  These functions are used inside the "initial begin" block . There are generally two system functions used and these are -
+This system function is used to give the pseudorandom numbers.  These functions are used inside the "initial begin" block. There are generally two system functions used and these are -
 |$urandom()|$random()|$urandom_range()|
 |:---------|:---------|:---------------|
 |Return 32-bit unsigned random number but the number remains the same throughout the simulation unless we change the seed number. For the particular seed number again the random number is fixed and does not change throughout the simulation.  | Returns 32-bit signed random number and same as $urandom() not change the value throughout the simulation unless the seed number changed  .| Returns the unsigned value for the given specified range and not change value throughout the simulation time.  Syntax - $random(max,min);|
