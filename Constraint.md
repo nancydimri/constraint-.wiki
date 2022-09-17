@@ -19,13 +19,15 @@ constraint  constraint_name{random_variable[range];}
  
 
 ## 1.Random Function system  
-This system function is use to give the pseudorandom numbers .  These functions are used inside the "initial begin" block . There are generally two system functions used and these are -
+This system function is used to give the pseudorandom numbers.  These functions are used inside the "initial begin" block . There are generally two system functions used and these are -
 |$urandom()|$random()|$urandom_range()|
 |:---------|:---------|:---------------|
-|Return 32 bit unsigned random number but the number remains same throughout the simulation unless we change the seed number. For the particular seed number again the random number is fixed and not change throughout the simulation.  | Returns 32-bit signed random number and same as $urandom() not change the value throughout the simulation unless the seed number changed  .| Returns the unsigned value for the given specified range and not change value throughout the simulation time .  Syntax - $random(max,min);|
+|Return 32-bit unsigned random number but the number remains the same throughout the simulation unless we change the seed number. For the particular seed number again the random number is fixed and does not change throughout the simulation.  | Returns 32-bit signed random number and same as $urandom() not change the value throughout the simulation unless the seed number changed  .| Returns the unsigned value for the given specified range and not change value throughout the simulation time.  Syntax - $random(max,min);|
 
  
-Example -
+**Example -**  
+ The below example shows the random function code.   
+
 **Code Snippet**  
   
      a = $random();  
@@ -66,14 +68,16 @@ The class variables which get random values on randomization are called random v
  
 **Purpose of random variables** 
 When we do direct tests, we need some time to think about the possible conditions or scenarios for the test and there is a possibility that we missed some test cases. To solve this random variable concept is introduced.  
-In a random variable, random values that come in that particular assigned range will generate.  
-_The drawback of random functions is, it cannot change the value throughout the simulation times ._ 
+In a random variable, random values in that particular assigned range will be generated.  
+_The drawback of random functions is, that they cannot change the value throughout the simulation times ._ 
 
 
  To use, random variables, class variables need to be declared using the rand and randc type-modifier keywords.  
 
 ### rand 
-rand is non-cyclic in nature. It will randomly give any value and can repeat the value before completing the cycle .  
+rand is non-cyclic in nature. It will randomly give any value and can repeat the value before completing the cycle.  
+
+**Example**  
 
 The below example is of rand variable.  
 
@@ -107,7 +111,9 @@ The below example is of rand variable.
 
 ### randc  
 randc is random cyclic and cycles through all the values within their range before repeating any particular value.
-randc is cyclic in nature. It will give a random value and repeat the value after completing the cycle.   
+randc is cyclic in nature. It will give a random value and repeat it after completing the cycle.  
+
+**Example**     
 
 The below example is for randc variable.  
   
@@ -147,6 +153,7 @@ The below example is for randc variable.
 Constraint blocks are the class methods just like function and task. Constraints have unique name in the class.  
 
 **Syntax**  
+  
 constraint [const_name] {expression 1; expression 2; ... expression N}  
   
 Instead of begin end block, constraint blocks are enclosed with curly braces.  
@@ -162,6 +169,8 @@ We can declare constraints inside and outside of the class. For declaring the co
 ![Untitled Diagram drawio (20)](https://user-images.githubusercontent.com/110443268/187884562-6e352c45-615b-4932-93d1-46d00eec0285.png)
 
 If we declare constraint without using the extern keyword, then it will display a warning while compiling.  
+  
+**Example**  
 
 The below example will show the constraint declaration with the use of the extern keyword.  
 
@@ -184,8 +193,6 @@ The below example will show the constraint declaration with the use of the exter
        $display ( "Iteration = %0d  Value of a = %0d Value of b = %0d  " , i,pack.a,pack.x);  
       end  
       end  
-      endmodule  
-
 
 **Output Snap**  
 
@@ -242,6 +249,7 @@ The below example show the randomization of the one-dimensional static array.
  
 
 **GitHub lab code link**  
+
 **GitHub lab output link**  
 
 **Example -2**-  
@@ -284,7 +292,7 @@ The below example will show how to randomize the dynamic array.
 
 The output after randomization is an empty array if the size is not constrained.  
 
-**Example**-  
+**Example**-    
   
 
 **Code Snippet**  
