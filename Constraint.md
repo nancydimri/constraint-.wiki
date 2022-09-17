@@ -328,8 +328,8 @@ The output after randomization is an empty array if the size is not constrained.
 **log file link**  
 
 ### Queue  
-Queue size will get randomized based on size constraint, and queue elements will get random values.  
-Below example will show , how to randomize the elements of the queue.  
+Queue size will get randomized based on size constraints, and queue elements will get random values.  
+The below example will show, how to randomize the elements of the queue.  
 **Output snap**  
 **lab link**  
 **output log file link**  
