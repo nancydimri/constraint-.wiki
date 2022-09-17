@@ -34,29 +34,20 @@ Example -
      d = $random(23); // assign some seed value  
      e = $urandom(4); // assign seed value  
      $display ("a=$random()      // Return 32 bit signed random variable");  
-     $display("Random Value of a  =  %0d",a);  
-     $display("-----------------------------------------------------------------------");  
-   
-     $display("b = $urandom()   // Return 32 bit unsigned random value .");  
+     $display("Random Value of a  =  %0d",a);    
+     $display("b = $urandom()   // Return 32 bit unsigned random value .");    
      $display("Random Value of b = %0d",b);  
-     $display("----------------------------------------------------------------------");  
-
      $display ("c = $random_range(4,2)   // Return the unsigned random number") ;    
      $display("                          by giving the range to the variable");  
      $display("Random value of c = %0d",c);  
-     $display("------------------------------------------------------------------------");  
-
      $display(" $random(seed);     // assign some seed value, it will display 32 bit ");  
      $display ("                         signed random value for the given seed value ");  
      $display ("d = $random(23);  // Seed value =23");  
      $display ("Random value of d = %0d",d );  
-     $display ("---------------------------------------------------------------------------");  
-
      $display ("$urandom(seed);  // assign the seed value , it will display 32 bit ");  
      $display ("                    unsigned random value for the given seed value ");     
      $display ("e = $urandom(4);  // Seed value = 4;");  
      $display ("Random value of e = %0d", e);  
-     $display ("-----------------------------------------------------------------------------");                      
      end  
 
 **Output Snap**  
@@ -96,14 +87,11 @@ The below example is of rand variable.
       initial begin  
       //  rand_function ra_f;  
       raf = new();  
-
      $display ("rand - Randomizing the value of the variable in non-cycling form  ");  
      for (int i =0;i <= 10;i++)begin  
      void'(raf.randomize ());  
       $display("Iteration = %0d Random value of a = %0d",i, raf.a);  
      end  
-
-     $display ("-----------------------------------------------------------------");  
     end  
    
 
@@ -118,7 +106,7 @@ The below example is of rand variable.
 **GitHub lab output link**
 
 ### randc  
-randc is random cyclic and hence cycles through all the values within their range before repeating any particular value.
+randc is random cyclic and cycles through all the values within their range before repeating any particular value.
 randc is cyclic in nature. It will give a random value and repeat the value after completing the cycle.   
 
 The below example is for randc variable.  
@@ -129,21 +117,16 @@ The below example is for randc variable.
        randc bit [2:0]a;  
      endclass  
      module randc_var;  
-
      pack pk=new();  
       initial begin  
-
-
        $display (" randc - It  is cyclic in nature . It will repeat ");  
 
        $display ("         it's value after completing one cycle .");  
-
 
       for (int i =0; i<=12;i++)begin  
       void'(pk.randomize ());  
        $display("Iteration =  %0d    Random Value =  %0d ", i ,pk.a);  
      end  
-     $display ("---------------------------------------------------");  
      end  
 
    
@@ -172,19 +155,47 @@ Conflict in constraint blocks are arise when -
 1. We declare more than one constraint with the same name.
 2. If there is non-matching in the given ranges of constraint.  
 
-We can declare constraints inside and outside of the class . For declaring the constraint outside the class , use "extern" keyword.  
+We can declare constraints inside and outside of the class. For declaring the constraint outside the class, use the "extern" keyword.  
    
 **Declare the constraint outside the class block**  
 
 ![Untitled Diagram drawio (20)](https://user-images.githubusercontent.com/110443268/187884562-6e352c45-615b-4932-93d1-46d00eec0285.png)
 
-If we declare constraint without using the extern keyword ,then it will display a warning while compiling.  
+If we declare constraint without using the extern keyword, then it will display a warning while compiling.  
 
-Below example will show the constraint declaration with the use of extern keyword.
-**Output snap**
+The below example will show the constraint declaration with the use of the extern keyword.  
 
-**Lab link** 
-**Output lab file link**-
+**Code Snippet**  
+
+    class class_a;  
+     rand byte a;  
+     rand byte x;  
+     constraint b{a<6;  
+                  a>2;}  
+     extern constraint y;  
+     endclass  
+     constraint class_a:: y{x>7;}  
+     module mod;  
+     class_a pack;  
+     initial begin  
+      pack = new;  
+      for (int i =0;i<=5;i++)begin  
+       void'(pack.randomize());  
+       $display ( "Iteration = %0d  Value of a = %0d Value of b = %0d  " , i,pack.a,pack.x);  
+      end  
+      end  
+      endmodule  
+
+
+**Output Snap**  
+
+<img width="554" alt="cons_4" src="https://user-images.githubusercontent.com/110443268/190843316-09b3ad9c-88fd-445c-916a-5b7c74d4e074.png">
+
+
+
+**GitHub Lab file link**  
+ 
+**GitHub Lab Output link**-
 
 
 ***
@@ -195,9 +206,10 @@ Randomization can also be done in array data types like static array, dynamic ar
 ### Static array randomization 
   
 In a static array, randomization is possible only for the array elements. As the size is fixed, it is not possible to change it.  
-Declare array as the keyword rand or randc and on randomization, the elements of the array will get random values.
+Declare the array as the keyword rand or randc and on randomization, the elements of the array will get random values.
 
-The below example show the randomization of the static array.
+**Example**-  
+The below example show the randomization of the one-dimensional static array.  
 
 **Code Snippet**   
 
@@ -211,26 +223,56 @@ The below example show the randomization of the static array.
      $display ("Static array - Size is already declared. So, we can only randomize ");  
 
      $display ("               the elements of it . ");  
-     $display ("-------------------------------------------------------------------");  
      $display ("rand byte a[5];  // Data type is byte");  
-     $display ("-------------------------------------------------------------------");  
      $display ("Before randomize the elements of array 'a'");  
      $display ("Assign by the default value of array data type.");  
      $display (" %0p", stat_arr.a);  
      void '(stat_arr.randomize ());  
-     $display ("------------------------------------------------------------------");  
      $display ("After randomize the elements of array 'a'");  
-     $display ("Output =  %0p ",stat_arr.a);  
-     $display ("-------------------------------------------------------------------");  
+     $display ("Output =  %0p ",stat_arr.a);   
      end  
-     endmodule  
+     
 
   
 
-**Output Snap**  
+**Output Snap**   
+
+<img width="671" alt="cons_5" src="https://user-images.githubusercontent.com/110443268/190843990-17077350-b02a-4c75-8299-4580f5681380.png">
+
+ 
 
 **GitHub lab code link**  
 **GitHub lab output link**  
+
+**Example -2**-  
+The below example shows the randomization of a two-dimensional static array.  
+
+**Code Snippet**  
+
+    class class_1;  
+     rand bit [3:0]a[2][4];  
+    endclass  
+    module mod;  
+    class_1 pack;  
+    initial begin  
+     pack = new;  
+    $display ("The value elements of array before randomization = %0p",pack.a);  
+    void'(pack.randomize());  
+    $display ("The value of elements of array after randomization = %0p",pack.a);  
+    end  
+    endmodule  
+
+
+
+**Output Snap**  
+
+<img width="659" alt="cons_6" src="https://user-images.githubusercontent.com/110443268/190844344-add4fb69-b0b4-407a-86aa-ad921937fce8.png">
+
+
+**GitHub Lab File Link**  
+
+**GitHub Lab Output Link**  
+  
 
 
 ### Dynamic Array  
@@ -242,7 +284,37 @@ The below example will show how to randomize the dynamic array.
 
 The output after randomization is an empty array if the size is not constrained.  
 
-**output snap** 
+**Example**-  
+  
+
+**Code Snippet**  
+
+    class class_1;  
+     randc bit [7:0] dyn_arr[];  
+     // declaring a dynamic array, each element is of 7 bits.  
+     constraint dyn_arr_size{dyn_arr.size()>3;dyn_arr.size()<7;}  
+     // declare the size of the dyn_arr between 3 to  
+     //int i =4;  
+     constraint dyn_arr_ele{foreach (dyn_arr[i])   // each element value is square of the index number.  
+                            dyn_arr[i]==i*i;}  
+     endclass  
+     module mod;  
+     class_1 pack;  
+     initial begin  
+     pack = new();  
+     //$display ($size(pack.dyn_arr);  
+     void'(pack.randomize());  
+     for (int i = 0;i<pack.dyn_arr.size();i++)begin  
+     $display ("Iteration =%0p Value =%0p",i,pack.dyn_arr[i]);  
+     end  
+     end  
+
+
+**Output Snap**  
+
+<img width="654" alt="cons_7" src="https://user-images.githubusercontent.com/110443268/190845175-40912616-514a-42e2-942f-9bd099bc3b6b.png">
+
+ 
 **Lab link**
 
 **log file link**  
